@@ -1,4 +1,5 @@
 import { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "../../styles/global.css";
 
 export const metadata: Metadata = {
@@ -19,7 +20,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-background">{children}</body>
+      <body className="bg-background">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
